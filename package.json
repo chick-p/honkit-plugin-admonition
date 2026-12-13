@@ -1,6 +1,6 @@
 {
   "name": "honkit-plugin-admonition",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Add an admonition block to your Honkit",
   "main": "index.js",
   "scripts": {
