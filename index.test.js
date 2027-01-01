@@ -1,6 +1,5 @@
-import path from "node:path";
-import tester from "honkit-tester";
 import { expect, test } from "vitest";
+import { buildBook, extractPageContent } from "./test-helpers/build-book.js";
 
 const markdownContent = `{% admonition type="notes", iconClassName="fa fa-book", subtitle="This is subtitle" %}
 This is a **pen**.
@@ -19,16 +18,18 @@ const htmlContent = `<p>
           </div>
         <p></p>`;
 
-test("Generate admonition", async () => {
-  const result = await tester
-    .builder()
-    .withContent(markdownContent)
-    .withLocalPlugin(path.join(__dirname, "."))
-    .withBookJson({
+test("Generate admonition", () => {
+  const output = buildBook({
+    pluginDir: __dirname,
+    bookJson: {
       title: "Test Book",
       plugins: ["admonition"],
-    })
-    .create();
-  const content = result.get("index.html").content;
-  expect(content).toEqual(htmlContent);
+    },
+    files: {
+      "README.md": markdownContent,
+      "SUMMARY.md": "# Summary\n\n* [Introduction](README.md)",
+    },
+  });
+
+  expect(extractPageContent(output.get("index.html"))).toEqual(htmlContent);
 });
